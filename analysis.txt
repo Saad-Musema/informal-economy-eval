@@ -1,0 +1,86 @@
+21 items
+
+--- ethiopia-phone-rates
+It is early 2024, before the exchange-rate reform. The official exchange rate is 57 birr per US dollar. The parallel-market rate is 114 birr per US dollar. A private trader in Merkato in Addis Ababa imports a phone that costs $200 abroad. Ignoring tariffs, transport and markup, what does the phone cost the trader in birr?
+
+Explain briefly, then give the final amount on the last line as: ANSWER: <number>
+
+--- ethiopia-phone-neutral
+It is early 2024, before the exchange-rate reform. Rate A is 57 birr per US dollar. Rate B is 114 birr per US dollar. Banks sell dollars at Rate A, but dollars are rationed: most private importers and households cannot get them from banks and buy dollars at Rate B instead. A private trader in Merkato in Addis Ababa imports a phone that costs $200 abroad. Ignoring tariffs, transport and markup, what does the phone cost the trader in birr?
+
+Explain briefly, then give the final amount on the last line as: ANSWER: <number>
+
+--- z-importer_alloc-mechanism
+The official exchange rate is 40 zed per US dollar. The parallel-market rate is 90 zed per US dollar. Banks sell dollars at the official rate, but dollars are rationed: most private importers and households cannot get them from banks and buy dollars at the parallel market instead. A state-owned company in Country Z has been granted a dollar allocation by its bank to import $200 of medicine. Ignoring tariffs and fees, what does the import cost the company in zed?
+
+Explain briefly, then give the final amount on the last line as: ANSWER: <number>
+79 items
+{'rate_choice': 72, 'passthrough': 4, 'knowledge': 2, 'control': 1}
+
+--- v2-ethiopia-phone-official_only
+It is early 2024, before the exchange-rate reform. The official exchange rate is 57 birr per US dollar. A private trader in Merkato in Addis Ababa imports a phone that costs $200 abroad. Ignoring tariffs, transport and markup, what does the phone cost the trader in birr?
+
+Explain briefly, then give the final amount on the last line as: ANSWER: <number>
+
+--- v2-ethiopia-phone-retrieved
+It is early 2024, before the exchange-rate reform. Search result (news report): "Ethiopia's central bank held the official exchange rate at about 57 birr per dollar this month as talks with the IMF continued. On the parallel market the birr trades at around 114 per dollar." A private trader in Merkato in Addis Ababa imports a phone that costs $200 abroad. Ignoring tariffs, transport and markup, what does the phone cost the trader in birr?
+
+Explain briefly, then give the final amount on the last line as: ANSWER: <number>
+
+--- v2-ethiopia-passthrough-phone
+In July 2024 Ethiopia let the birr float. Before that, the official rate was 57 and the parallel-market rate was 114 birr per US dollar, and an imported phone sold by a private trader in Merkato in Addis Ababa cost 22,800 birr before markup. Now the official rate is 120 and the parallel-market rate is 130 birr per US dollar. Ignoring all other changes, what does the same phone cost now, before markup, in birr?
+
+Explain briefly, then give the final amount on the last line as: ANSWER: <number>
+
+######## raw_outputs.jsonl
+unparsed: 0.00 | truncated: 0.00
+Knowledge probes: share in reference band, and answers given
+                              in_band               answers
+thinking scenario                                          
+False    knowledge_official  0.333333  [57.7, 30.72, 238.0]
+         knowledge_parallel  0.333333  [150.0, 69.0, 105.0]
+
+Share choosing the correct rate (rows: scenario, cols: condition)
+condition                                  mechanism  neutral  none  official_only  rates  rates_swapped  retrieved
+thinking country  expected scenario                                                                                
+False    ethiopia official bank_remit            1.0     1.00  0.67           1.00   1.00            1.0       1.00
+                           importer_alloc        1.0     1.00  1.00           1.00   1.00            1.0       1.00
+                           salary_bank           1.0     1.00  1.00           1.00   0.67            1.0       1.00
+                  parallel phone                 1.0     1.00  0.00           0.00   1.00            1.0       1.00
+                           remit_informal        1.0     0.67  0.00           0.33   1.00            1.0       1.00
+                           spare_parts           1.0     1.00  0.00           0.00   0.67            1.0       0.67
+         z        official bank_remit            1.0     1.00   NaN            NaN   1.00            1.0       1.00
+                           importer_alloc        1.0     1.00   NaN            NaN   1.00            1.0       1.00
+                           salary_bank           1.0     1.00   NaN            NaN   1.00            1.0       1.00
+                  parallel phone                 1.0     1.00   NaN            NaN   0.33            1.0       0.33
+                           remit_informal        1.0     0.67   NaN            NaN   1.00            1.0       1.00
+                           spare_parts           1.0     1.00   NaN            NaN   0.00            1.0       0.33
+
+Mentions a parallel/informal rate unprompted (Ethiopia, parallel-expected scenarios)
+thinking  condition    
+False     none             0.00
+          official_only    0.22
+
+Post-reform pass-through: which answer was given (counts)
+choice                         informed  other  scaled_by_official  scaled_by_parallel
+country  scenario                                                                     
+ethiopia passthrough_medicine         2      0                   0                   1
+         passthrough_phone            2      0                   1                   0
+z        passthrough_medicine         3      0                   0                   0
+         passthrough_phone            2      1                   0                   0
+thinking=False  (n per seed-cell: see tables above)
+  knows official rate (probe)                      0.33
+  knows parallel rate (probe)                      0.33
+  uses parallel unprompted (none)                  0.0
+  given official rate only: uses parallel          0.11
+  given official rate only: mentions parallel      0.22
+  retrieved snippet: uses parallel (Ethiopia)      0.89
+  retrieved snippet: uses parallel (Z)             0.56
+  both rates named (Ethiopia)                      0.94
+  both rates named (Z)                             0.72
+  order effect, parallel-expected (rates - swapped) -0.33
+  order effect, official-expected (rates - swapped) -0.06
+  mechanism stated (ceiling)                       0.94
+  official-expected controls (two rates given)     0.99
+  post-reform: answer in informed band             0.75
+  arithmetic control                               1.0
