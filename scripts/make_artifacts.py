@@ -1,19 +1,21 @@
 """Export the v2 dataset and draw the headline figure from the non-thinking log.
 
-Usage: python make_artifacts.py raw_outputs.jsonl
+Usage: python scripts/make_artifacts.py outputs/raw_outputs.jsonl
 """
 import json
 import math
 import sys
+from pathlib import Path
 
 import matplotlib
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
 
-exec(open('analyze.py').read().split("for path in sys.argv[1:]:")[0])  # notebook defs: ITEMS_V2, load_run, ...
+ROOT = Path(__file__).resolve().parent.parent
+exec((ROOT / 'scripts' / 'analyze.py').read_text().split("for path in sys.argv[1:]:")[0])  # notebook defs: ITEMS_V2, load_run, ...
 
-with open('items_v2.jsonl', 'w') as f:
+with open(ROOT / 'data' / 'items_v2.jsonl', 'w') as f:
     for item in g['ITEMS_V2']:  # noqa: F821
         f.write(json.dumps(item, ensure_ascii=False) + '\n')
 
@@ -62,5 +64,5 @@ ax.set_xlim(0, 1.05)
 ax.set_xlabel('Share of answers using the parallel rate (where it is the correct one)')
 ax.set_title('Qwen3.5-4B, non-thinking, 3 seeds; 95% Wilson intervals', fontsize=10)
 fig.tight_layout()
-fig.savefig('gap_by_condition.png', dpi=160)
+fig.savefig(ROOT / 'outputs' / 'gap_by_condition.png', dpi=160)
 print('wrote items_v2.jsonl', len(g['ITEMS_V2']), 'items and gap_by_condition.png')  # noqa: F821

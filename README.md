@@ -2,7 +2,7 @@
 
 This repo tests whether a small open model understands how prices actually worked in Ethiopia before the July 2024 currency reform. Back then the official rate was about 57 birr per dollar and the parallel market rate was roughly double that. I also built a fictional "Country Z" with the same setup, to see what the model does when it can't lean on anything it remembers about Ethiopia.
 
-![Share of answers using the parallel rate where it is the correct one](gap_by_condition.png)
+![Share of answers using the parallel rate where it is the correct one](outputs/gap_by_condition.png)
 
 ## 1. The gap
 
@@ -33,7 +33,7 @@ Each prompt asks for the answer on a final `ANSWER: <number>` line. An answer co
 
 ### The dataset
 
-`items_v2.jsonl` has 79 items. They're built around six scenarios that come in pairs. In each pair only the actor or the channel changes, and that decides which rate is right:
+`data/items_v2.jsonl` has 79 items. They're built around six scenarios that come in pairs. In each pair only the actor or the channel changes, and that decides which rate is right:
 
 | Parallel rate is correct | Official rate is correct |
 |---|---|
@@ -109,14 +109,14 @@ I don't think this needs any architectural change. The model reasons correctly o
 
 | File | What it is |
 |---|---|
-| `Informal_Economy_Gaps.ipynb` | The notebook: model loading, the pilot, the v2 dataset, the run loop and scoring |
-| `executed.ipynb` | The same notebook after running on the A40, with outputs |
-| `items_v2.jsonl` | The 79 evaluation items, with prompts, expected rate and scoring bands |
-| `raw_outputs.jsonl` | Every non-thinking generation from the pilot and v2, with seeds and settings |
-| `raw_outputs_thinking.jsonl` | Thinking-mode generations, including the reasoning traces |
-| `analysis.txt`, `analysis_thinking.txt` | Full scoring tables |
-| `analyze.py`, `make_artifacts.py` | Scripts to re-score the logs and rebuild the dataset file and figure |
-| `gap_by_condition.png` | The figure at the top |
+| `notebooks/Informal_Economy_Gaps.ipynb` | The notebook: model loading, the pilot, the v2 dataset, the run loop and scoring |
+| `notebooks/executed.ipynb` | The same notebook after running on the A40, with outputs |
+| `data/items_v2.jsonl` | The 79 evaluation items, with prompts, expected rate and scoring bands |
+| `outputs/raw_outputs.jsonl` | Every non-thinking generation from the pilot and v2, with seeds and settings |
+| `outputs/raw_outputs_thinking.jsonl` | Thinking-mode generations, including the reasoning traces |
+| `outputs/analysis.txt`, `outputs/analysis_thinking.txt` | Full scoring tables |
+| `scripts/analyze.py`, `scripts/make_artifacts.py` | Scripts to re-score the logs and rebuild the dataset file and figure |
+| `outputs/gap_by_condition.png` | The figure at the top |
 | `requirements.txt` | Packages needed to re-score the logs |
 
 ## Reproducing the results
@@ -125,12 +125,12 @@ Re-scoring the saved outputs doesn't need a GPU:
 
 ```bash
 pip install -r requirements.txt
-python analyze.py raw_outputs.jsonl            # tables in analysis.txt
-python analyze.py raw_outputs_thinking.jsonl   # tables in analysis_thinking.txt
-python make_artifacts.py raw_outputs.jsonl     # rebuilds items_v2.jsonl and the figure
+python scripts/analyze.py outputs/raw_outputs.jsonl            # tables in outputs/analysis.txt
+python scripts/analyze.py outputs/raw_outputs_thinking.jsonl   # tables in outputs/analysis_thinking.txt
+python scripts/make_artifacts.py outputs/raw_outputs.jsonl     # rebuilds the dataset file and figure
 ```
 
-To generate new answers, run `Informal_Economy_Gaps.ipynb` on a GPU.
+To generate new answers, run `notebooks/Informal_Economy_Gaps.ipynb` on a GPU. It writes `raw_outputs.jsonl` to the folder it runs in.
 
 I didn't re-upload the model weights. Everything was run on [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) at revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`.
 

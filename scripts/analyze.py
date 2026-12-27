@@ -1,11 +1,13 @@
 """Score logs with the notebook's own scoring code and print the v2 tables and headline summary.
 
-Usage: python analyze.py raw_outputs.jsonl [raw_outputs_thinking.jsonl ...]
+Usage: python scripts/analyze.py outputs/raw_outputs.jsonl [outputs/raw_outputs_thinking.jsonl ...]
 """
 import json
 import sys
+from pathlib import Path
 
-NB = json.load(open('Informal_Economy_Gaps.ipynb'))
+ROOT = Path(__file__).resolve().parent.parent
+NB = json.load(open(ROOT / 'notebooks' / 'Informal_Economy_Gaps.ipynb'))
 SOURCES = [''.join(c['source']) for c in NB['cells'] if c['cell_type'] == 'code']
 SKIP = ('pip install', 'configs = [', 'df = load_run(RUN_TAG)', 'probe = df', 'Go / no-go',
         'Read failures', 'AutoProcessor', 'torch.cuda', 'Smoke test', 'def ask(', 'v2 = load_run', 'def share(')
@@ -19,6 +21,6 @@ for s in SOURCES:
 
 for path in sys.argv[1:]:
     g['LOG_PATH'] = path
-    print('\n########', path)
+    print('\n########', Path(path).name)
     for s in REPORT:
         exec(s, g)
